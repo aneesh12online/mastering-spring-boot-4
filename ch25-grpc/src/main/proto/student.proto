@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.aneesh.grpc.proto";
+
+package student;
+
+service StudentService {
+  rpc GetStudent (StudentRequest) returns (StudentResponse);
+  rpc ListStudents (ListStudentsRequest) returns (stream StudentResponse);
+}
+
+message StudentRequest {
+  int64 id = 1;
+}
+
+message ListStudentsRequest {
+  string department = 1;
+}
+
+message StudentResponse {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  string course = 4;
+}
